@@ -1,13 +1,29 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+export const metadata: Metadata = {
+  title: "КОНФЕРЕНЦИЯ БГ — Професионално техническо обезпечаване на конференции",
+  description:
+    "Konferencia.BG — озвучаване, симултанен превод, мултимедия, осветление, тур гайд система и стрийминг за конференции, конгреси и симпозиуми в България.",
+  alternates: {
+    canonical: "https://konferencia.bg",
+  },
+  openGraph: {
+    url: "https://konferencia.bg",
+    title: "КОНФЕРЕНЦИЯ БГ — Професионално техническо обезпечаване",
+    description:
+      "Ozvuchavane, simultanen prevod, multimediya, osvetlenie, tur gayd i striyming za konferentsii i kongresi v Bulgaria.",
+  },
+};
+
 const services = [
-  { title: "ОЗВУЧАВАНЕ", href: "/uslugi/ozvuchavane", image: "/blurb01.jpg" },
-  { title: "МУЛТИМЕДИЯ", href: "/uslugi/multimediya", image: "/blurb03.jpg" },
-  { title: "ТУР ГАЙД СИСТЕМА", href: "/uslugi/turgid-sistema", image: "/blurb001.jpg" },
-  { title: "СИМУЛТАНЕН ПРЕВОД", href: "/uslugi/simultanen-prevod", image: "/blurb02.jpg" },
-  { title: "ДИЗАЙН И ОСВЕТЛЕНИЕ", href: "/uslugi/dizain-i-osvetlenie", image: "/blurb04.jpg" },
-  { title: "ЗАПИС И СТРИЙМИНГ", href: "/uslugi/zapis-i-striyming", image: "/blurb06.jpg" },
+  { title: "ОЗВУЧАВАНЕ", href: "/озвучаване", image: "/blurb01.jpg" },
+  { title: "МУЛТИМЕДИЯ", href: "/мултимедия", image: "/blurb03.jpg" },
+  { title: "ТУР ГАЙД СИСТЕМА", href: "/тур-гайд-система", image: "/blurb001.jpg" },
+  { title: "СИМУЛТАНЕН ПРЕВОД", href: "/симултанен-превод", image: "/blurb02.jpg" },
+  { title: "ДИЗАЙН И ОСВЕТЛЕНИЕ", href: "/дизайн-и-осветление", image: "/blurb04.jpg" },
+  { title: "ЗАПИС И СТРИЙМИНГ", href: "/запис-и-стрийминг", image: "/blurb06.jpg" },
 ];
 
 const features = [
@@ -49,6 +65,7 @@ export default function HomePage() {
           src="/header1.jpg"
           alt="Конференция БГ — техническо обезпечаване"
           fill
+          sizes="100vw"
           className="object-cover object-center"
           priority
         />
@@ -93,6 +110,7 @@ export default function HomePage() {
                     src={service.image}
                     alt={service.title}
                     fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-110"
                   />
                 </div>
@@ -144,6 +162,7 @@ export default function HomePage() {
           src="/header3.jpg"
           alt="Конференция"
           fill
+          sizes="100vw"
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/60" />

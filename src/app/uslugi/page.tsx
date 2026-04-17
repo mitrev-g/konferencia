@@ -3,17 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Услуги — КОНФЕРЕНЦИЯ БГ",
-  description: "Пълен набор от услуги за техническо обезпечаване — озвучаване, симултанен превод, мултимедия, осветление, тур гайд и стрийминг.",
+  title: "Услуги за техническо обезпечаване на конференции",
+  description: "Пълен набор от услуги за техническо обезпечаване — озвучаване, симултанен превод, мултимедия, осветление, тур гайд система и стрийминг за всякакъв тип събития.",
+  openGraph: {
+    title: "Услуги за техническо обезпечаване | Konferencia.BG",
+    description: "Озвучаване, симултанен превод, мултимедия, осветление, тур гайд система и стрийминг.",
+  },
 };
 
 const services = [
-  { title: "ОЗВУЧАВАНЕ", href: "/uslugi/ozvuchavane", image: "/blurb01.jpg" },
-  { title: "МУЛТИМЕДИЯ", href: "/uslugi/multimediya", image: "/blurb03.jpg" },
-  { title: "ТУР ГАЙД СИСТЕМА", href: "/uslugi/turgid-sistema", image: "/blurb001.jpg" },
-  { title: "СИМУЛТАНЕН ПРЕВОД", href: "/uslugi/simultanen-prevod", image: "/blurb02.jpg" },
-  { title: "ДИЗАЙН И ОСВЕТЛЕНИЕ", href: "/uslugi/dizain-i-osvetlenie", image: "/blurb04.jpg" },
-  { title: "ЗАПИС И СТРИЙМИНГ", href: "/uslugi/zapis-i-striyming", image: "/blurb06.jpg" },
+  { title: "ОЗВУЧАВАНЕ", href: "/озвучаване", image: "/blurb01.jpg" },
+  { title: "МУЛТИМЕДИЯ", href: "/мултимедия", image: "/blurb03.jpg" },
+  { title: "ТУР ГАЙД СИСТЕМА", href: "/тур-гайд-система", image: "/blurb001.jpg" },
+  { title: "СИМУЛТАНЕН ПРЕВОД", href: "/симултанен-превод", image: "/blurb02.jpg" },
+  { title: "ДИЗАЙН И ОСВЕТЛЕНИЕ", href: "/дизайн-и-осветление", image: "/blurb04.jpg" },
+  { title: "ЗАПИС И СТРИЙМИНГ", href: "/запис-и-стриминг", image: "/blurb06.jpg" },
 ];
 
 export default function ServicesPage() {
@@ -25,6 +29,7 @@ export default function ServicesPage() {
           src="/header7.jpg"
           alt="Услуги"
           fill
+          sizes="100vw"
           className="object-cover object-center"
           priority
         />
@@ -49,6 +54,7 @@ export default function ServicesPage() {
                     src={service.image}
                     alt={service.title}
                     fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-110"
                   />
                 </div>

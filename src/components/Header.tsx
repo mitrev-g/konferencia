@@ -6,20 +6,22 @@ import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const services = [
-  { name: "ОЗВУЧАВАНЕ", href: "/uslugi/ozvuchavane" },
-  { name: "СИМУЛТАНЕН ПРЕВОД", href: "/uslugi/simultanen-prevod" },
-  { name: "МУЛТИМЕДИЯ", href: "/uslugi/multimediya" },
-  { name: "ДИЗАЙН И ОСВЕТЛЕНИЕ", href: "/uslugi/dizain-i-osvetlenie" },
-  { name: "ТУР ГАЙД СИСТЕМА", href: "/uslugi/turgid-sistema" },
-  { name: "ЗАПИС И СТРИЙМИНГ", href: "/uslugi/zapis-i-striyming" },
+  { name: "ОЗВУЧАВАНЕ", href: "/озвучаване" },
+  { name: "СИМУЛТАНЕН ПРЕВОД", href: "/симултанен-превод" },
+  { name: "МУЛТИМЕДИЯ", href: "/мултимедия" },
+  { name: "ДИЗАЙН И ОСВЕТЛЕНИЕ", href: "/дизайн-и-осветление" },
+  { name: "ТУР ГАЙД СИСТЕМА", href: "/тур-гайд-система" },
+  { name: "ЗАПИС И СТРИЙМИНГ", href: "/запис-и-стрийминг" },
 ];
+
+const serviceHrefs = new Set(services.map((s) => s.href));
 
 const navLinks = [
   { name: "НАЧАЛО", href: "/" },
-  { name: "ЗА НАС", href: "/za-nas" },
-  { name: "УСЛУГИ", href: "/uslugi", hasDropdown: true },
-  { name: "КЛИЕНТИ", href: "/klienti" },
-  { name: "КОНТАКТИ", href: "/kontakti" },
+  { name: "ЗА НАС", href: "/за-нас" },
+  { name: "УСЛУГИ", href: "/услуги", hasDropdown: true },
+  { name: "КЛИЕНТИ", href: "/клиенти" },
+  { name: "КОНТАКТИ", href: "/контакти" },
 ];
 
 export default function Header() {
@@ -103,6 +105,8 @@ export default function Header() {
               />
             </Link>
 
+            {/* Desktop nav + language switcher + mobile burger */}
+            <div className="flex items-center gap-2">
             {/* Desktop nav */}
             <nav className="hidden lg:flex items-center gap-1">
               {navLinks.map((link) =>
@@ -111,7 +115,7 @@ export default function Header() {
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
                       className={`flex items-center gap-1 px-4 py-2 text-lg font-semibold tracking-wide transition-colors ${
-                        pathname.startsWith("/uslugi")
+                        pathname === "/услуги" || serviceHrefs.has(pathname)
                           ? activeColor
                           : `${linkColor} ${linkHover}`
                       }`}
@@ -129,7 +133,7 @@ export default function Header() {
                     {dropdownOpen && (
                       <div className="absolute top-full left-0 mt-1 w-64 bg-white shadow-xl border-t-2 border-red py-2">
                         <Link
-                          href="/uslugi"
+                          href="/услуги"
                           className="block px-4 py-2 text-sm font-semibold text-dark hover:bg-gray-50 hover:text-red transition-colors"
                         >
                           ВСИЧКИ УСЛУГИ
@@ -167,6 +171,27 @@ export default function Header() {
               )}
             </nav>
 
+            {/* Language switcher — UK flag */}
+            <a
+              href="https://conference-bg.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 px-3 py-2 text-lg font-semibold tracking-wide text-dark hover:text-red transition-colors"
+              aria-label="English version"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" className="w-6 h-auto" aria-hidden="true">
+                <clipPath id="uk-clip">
+                  <path d="M0 0v30h60V0z"/>
+                </clipPath>
+                <path d="M0 0v30h60V0z" fill="#012169"/>
+                <path d="M0 0l60 30m0-30L0 30" stroke="#fff" strokeWidth="6"/>
+                <path d="M0 0l60 30m0-30L0 30" clipPath="url(#uk-clip)" stroke="#C8102E" strokeWidth="4"/>
+                <path d="M30 0v30M0 15h60" stroke="#fff" strokeWidth="10"/>
+                <path d="M30 0v30M0 15h60" stroke="#C8102E" strokeWidth="6"/>
+              </svg>
+              <span>EN</span>
+            </a>
+
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -183,6 +208,7 @@ export default function Header() {
                 </svg>
               )}
             </button>
+            </div>
           </div>
         </div>
 
@@ -210,7 +236,7 @@ export default function Header() {
                     {mobileServicesOpen && (
                       <div className="pl-4 space-y-1">
                         <Link
-                          href="/uslugi"
+                          href="/услуги"
                           className="block px-3 py-2 text-sm text-dark/70 hover:text-red transition-colors"
                         >
                           ВСИЧКИ УСЛУГИ
